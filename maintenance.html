@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRMS - Report Issue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Report Maintenance Issue</h2>
+        <form id="maintForm" action="MaintenanceServlet" method="POST" onsubmit="return validateMaintForm()">
+
+            <div class="form-group">
+                <label>Resource Name</label>
+                <input type="text" id="maintResName" name="resName" placeholder="Which resource is broken?">
+                <span class="error-msg" id="maintResError"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Description of Issue</label>
+                <textarea id="issueDesc" name="issueDesc" rows="4" placeholder="Describe the problem..."></textarea>
+                <span class="error-msg" id="descError"></span>
+            </div>
+
+            <button type="submit" class="btn-warning">Report Issue</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

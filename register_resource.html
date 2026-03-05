@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRMS - Register Resource</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Register New Resource</h2>
+        <form id="resourceForm" action="ResourceServlet" method="POST" onsubmit="return validateResourceForm()">
+
+            <div class="form-group">
+                <label>Resource Name</label>
+                <input type="text" id="resName" name="resName" placeholder="e.g. Physics Lab 1">
+                <span class="error-msg" id="resNameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Capacity (Seats)</label>
+                <input type="number" id="resCapacity" name="resCapacity" placeholder="e.g. 60">
+                <span class="error-msg" id="capacityError"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="resCategory" name="resCategory">
+                    <option value="">Select Category</option>
+                    <option value="classroom">Classroom</option>
+                    <option value="lab">Laboratory</option>
+                    <option value="equipment">AV Equipment</option>
+                </select>
+                <span class="error-msg" id="categoryError"></span>
+            </div>
+
+            <button type="submit">Add Resource</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

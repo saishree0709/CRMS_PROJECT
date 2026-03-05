@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRMS - User Login</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="landing-page login-page">
+    <div class="landing-container">
+        <header class="landing-header">
+            <div class="logo-circle">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+            </div>
+            <h1>CRMS Portal</h1>
+            <p>Select your role below to securely login and access your personalized dashboard.</p>
+        </header>
+
+        <main class="card-grid login-grid">
+            <a href="login.html?role=Admin" class="module-card">
+                <div class="card-icon blue-gradient">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h3>Administrator</h3>
+                <p>Manage all resources, approve bookings, and oversee system maintenance.</p>
+                <div class="card-action">Login as Admin &rarr;</div>
+            </a>
+
+            <a href="login.html?role=Faculty" class="module-card">
+                <div class="card-icon orange-gradient">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                </div>
+                <h3>Faculty</h3>
+                <p>Register new resources, request bookings, and manage departmental assets.</p>
+                <div class="card-action">Login as Faculty &rarr;</div>
+            </a>
+
+            <a href="login.html?role=Student" class="module-card">
+                <div class="card-icon purple-gradient">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h3>Student</h3>
+                <p>View available resources, request bookings, and report maintenance issues.</p>
+                <div class="card-action">Login as Student &rarr;</div>
+            </a>
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRMS - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="landing-page login-flow">
+    <div class="landing-container">
+
+        <header class="landing-header">
+            <h1 id="roleTitle">Login</h1>
+            <p>Please enter your credentials to access the system.</p>
+        </header>
+
+        <div class="form-container">
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                    <span class="error-msg" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                    <span class="error-msg" id="passwordError"></span>
+                </div>
+
+                <button type="submit">Login &rarr;</button>
+                <button type="button" class="btn-warning" onclick="window.location.href='home.html'"
+                    style="margin-top: 15px;">&larr; Back to Roles</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Extract the role from the URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+
+        if (role) {
+            document.getElementById('roleTitle').innerText = role + " Login";
+        }
+
+        function handleLogin(event) {
+            event.preventDefault(); // Prevent standard form submission
+
+            // In a real app, you would validate credentials via a backend API here.
+            // For now, we mock the login and store the selected role in localStorage.
+
+            if (!role) {
+                alert("Role not selected. Please go back to the home page.");
+                return false;
+            }
+
+            localStorage.setItem('crms_user_role', role);
+            window.location.href = "dashboard.html";
+            return false;
+        }
+    </script>
+</body>
+
+</html>
