@@ -1,4 +1,4 @@
-<%@ page import="java.sql.*, com.crms.DBConnection" %>
+<%@ page import="java.sql.*, main.java.DBConnection" %>
     <!DOCTYPE html>
     <html lang="en">
 

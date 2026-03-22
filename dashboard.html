@@ -39,7 +39,9 @@
                 <div class="card-action">Register &rarr;</div>
             </a>
 
-            <a href="booking_request.jsp" class="module-card" id="card-booking">
+            <!-- Booking card visible to Faculty -->
+            <a href="booking_request.jsp" class="module-card" id="card-booking" style="display:none;">
+<!-- booking card visible to faculty and students, hidden for admin -->
                 <div class="card-icon purple-gradient">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -54,18 +56,51 @@
                 <div class="card-action">Book Now &rarr;</div>
             </a>
 
-            <a href="maintenance.html" class="module-card" id="card-maintenance">
-                <div class="card-icon orange-gradient">
+
+
+            <!-- Faculty report issue card -->
+            <a href="maintenance.html" class="module-card" id="card-report-issue" style="display: none;">
+                <div class="card-icon blue-gradient">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
-                        <path
-                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                        </path>
+                        <path d="M3 3h18v18H3V3z"></path>
+                        <path d="M3 9h18"></path>
+                        <path d="M9 3v18"></path>
                     </svg>
                 </div>
-                <h3>Maintenance</h3>
+                <h3>Report Issue</h3>
                 <p>Report issues and request maintenance for any damaged resources.</p>
-                <div class="card-action">Report Issue &rarr;</div>
+                <div class="card-action">Report &rarr;</div>
+            </a>
+
+            <!-- Admin quick action card -->
+            <a href="dashboard.jsp" class="module-card" id="card-admin-bookings" style="display: none;">
+                <div class="card-icon green-gradient">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7h18M3 12h18M3 17h18"></path>
+                    </svg>
+                </div>
+                <h3>Manage Bookings</h3>
+                <p>Review and process resource booking requests.</p>
+                <div class="card-action">Manage &rarr;</div>
+            </a>
+
+            <!-- Admin specific card -->
+            <a href="admin_maintenance.jsp" class="module-card" id="card-admin-maintenance" style="display: none;">
+                <div class="card-icon blue-gradient">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <h3>Reported Issues</h3>
+                <p>View and manage all maintenance issues reported across the platform.</p>
+                <div class="card-action">View Issues &rarr;</div>
             </a>
         </main>
 
@@ -86,12 +121,21 @@
         // Update header dynamically
         document.querySelector('.landing-header p').innerText = "Logged in as: " + role + ". Here is your dashboard.";
 
-        // Hide components based on role
+        // Hide or show components based on role
         if (role === "Student") {
+            // Students should not see booking card
             document.getElementById("card-booking").style.display = "none";
-            document.getElementById("card-maintenance").style.display = "none";
         } else if (role === "Faculty") {
-            document.getElementById("card-maintenance").style.display = "none";
+            // Faculty can see booking request and report issue
+            document.getElementById("card-booking").style.display = "block";
+            document.getElementById("card-report-issue").style.display = "block";
+            document.getElementById("card-admin-maintenance").style.display = "none";
+        } else if (role === "Admin") {
+            // Admin should not see booking request card
+            document.getElementById("card-booking").style.display = "none";
+            document.getElementById("card-report-issue").style.display = "none";
+            document.getElementById("card-admin-maintenance").style.display = "block";
+            document.getElementById("card-admin-bookings").style.display = "block";
         }
 
         // Logout feature
